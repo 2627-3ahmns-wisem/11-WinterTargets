@@ -1,19 +1,34 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
     public GameObject target;
+    public GameObject PresentTarget;
+    public GameObject iceTarget;
+    public GameObject snowmanTarget;
     public GameObject parentOfTargets;
     public GameObject winSprite;
     public Text scoreText;
     
     private int score = 0;
     private bool win = false;
+    private GameObject[] targets;
 
     private void Start()
     {
-        InvokeRepeating("Spawn",1f,1f);
+        targets = new[] { target, PresentTarget, iceTarget, snowmanTarget }
+            .Where(candidate => candidate != null)
+            .ToArray();
+
+        if (targets.Length == 0)
+        {
+            Debug.LogError("GameManager needs at least one target prefab assigned.", this);
+            return;
+        }
+
+        InvokeRepeating(nameof(Spawn), 1f, 1f);
     }
 
     private void Update()
@@ -21,7 +36,7 @@ public class GameManager : MonoBehaviour
         //if the player hits 10 times, the player has won and the Spawn method will not called further. 
         if(win)
         {
-            CancelInvoke("Spawn");
+            CancelInvoke(nameof(Spawn));
         }
 
         //every shoot (clicking left mouse button) produce a shooting sound.
@@ -41,19 +56,19 @@ public class GameManager : MonoBehaviour
 
         Vector2 random2DPosition = new Vector2(randomX, randomY);
 
-        GameObject newTarget = Instantiate(target, parentOfTargets.transform);
+        GameObject selectedTarget = targets[Random.Range(0, targets.Length)];
+        GameObject newTarget = Instantiate(selectedTarget, parentOfTargets.transform);
         newTarget.transform.localPosition = random2DPosition;
     }
 
-    //is called in the class Target
-    public void IncrementScore()
+    public void ChangeScore(int amount)
     {
-        score++;
+        score += amount;
         print(score);
 
         scoreText.text = score.ToString();
 
-        if (score >= 10)
+        if (score >= 150)
         {
             win = true;
             winSprite.SetActive(true);

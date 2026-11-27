@@ -3,6 +3,7 @@ using UnityEngine;
 public class Target : MonoBehaviour
 {
     public GameManager gameManager;
+    public int scoreChange = 1;
 
     private void Start()
     {
@@ -13,8 +14,7 @@ public class Target : MonoBehaviour
 
     private void OnMouseDown()
     {
-        //call the IncrementScore() method from the GameManager Script
-        gameManager.IncrementScore();
+        gameManager.ChangeScore(scoreChange);
         Destroy(gameObject);
     }
 }

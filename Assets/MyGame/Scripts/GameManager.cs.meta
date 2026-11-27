@@ -3,7 +3,10 @@ guid: a34cbe36b907671418aeb6cb6c5d45b1
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - parentOfTargets: {instanceID: 0}
+  - winSprite: {instanceID: 0}
+  - scoreText: {instanceID: 0}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 
