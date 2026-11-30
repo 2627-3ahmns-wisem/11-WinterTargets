@@ -495,7 +495,7 @@ GameObject:
   - component: {fileID: 821733797}
   - component: {fileID: 821733796}
   m_Layer: 5
-  m_Name: MScore
+  m_Name: ScoreAndTimerText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -517,8 +517,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 226}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: 0, y: 200}
+  m_SizeDelta: {x: 800, y: 110}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &821733796
 MonoBehaviour:
@@ -542,7 +542,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 75
+    m_FontSize: 36
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
@@ -775,8 +775,8 @@ MonoBehaviour:
   iceTarget: {fileID: 2972568082060255242, guid: 8dd77f12938f4c4429d715cf66498799, type: 3}
   snowmanTarget: {fileID: 957393096878571698, guid: ed44f9b6ffb827d40838209b73b3c29e, type: 3}
   parentOfTargets: {fileID: 958871934}
-  winSprite: {fileID: 73667832}
   scoreText: {fileID: 821733796}
+  roundDuration: 60
 --- !u!4 &1945834112
 Transform:
   m_ObjectHideFlags: 0

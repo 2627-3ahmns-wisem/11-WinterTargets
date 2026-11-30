@@ -9,11 +9,16 @@ public class GameManager : MonoBehaviour
     public GameObject iceTarget;
     public GameObject snowmanTarget;
     public GameObject parentOfTargets;
-    public GameObject winSprite;
     public Text scoreText;
-    
-    private int score = 0;
-    private bool win = false;
+    public float roundDuration = 60f;
+
+    private const float SpawnInterval = 1f;
+    private int score;
+    private float timeRemaining;
+    private float spawnTimer;
+    private int lastDisplayedSecond = -1;
+    private bool roundActive;
+    private bool canStartRound;
     private GameObject[] targets;
 
     private void Start()
@@ -28,27 +33,115 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        InvokeRepeating(nameof(Spawn), 1f, 1f);
+        if (parentOfTargets == null || scoreText == null)
+        {
+            Debug.LogError("GameManager needs a target parent and score text assigned.", this);
+            return;
+        }
+
+        if (roundDuration <= 0f)
+        {
+            Debug.LogError("GameManager round duration must be greater than zero.", this);
+            return;
+        }
+
+        canStartRound = true;
+        StartNewRound();
     }
 
     private void Update()
     {
-        //if the player hits 10 times, the player has won and the Spawn method will not called further. 
-        if(win)
+        if (!roundActive && canStartRound && Input.GetKeyDown(KeyCode.R))
         {
-            CancelInvoke(nameof(Spawn));
+            StartNewRound();
         }
 
-        //every shoot (clicking left mouse button) produce a shooting sound.
-        if (Input.GetMouseButtonDown(0))
+        if (roundActive)
         {
-            gameObject.GetComponent<AudioSource>().Play();
+            timeRemaining -= Time.deltaTime;
+            if (timeRemaining <= 0f)
+            {
+                EndRound();
+            }
+            else
+            {
+                int displayedSecond = Mathf.CeilToInt(timeRemaining);
+                if (displayedSecond != lastDisplayedSecond)
+                {
+                    UpdateScoreText();
+                }
+
+                spawnTimer += Time.deltaTime;
+                if (spawnTimer >= SpawnInterval)
+                {
+                    spawnTimer -= SpawnInterval;
+                    Spawn();
+                }
+            }
+        }
+
+        if (roundActive && Input.GetMouseButtonDown(0))
+        {
+            AudioSource audioSource = GetComponent<AudioSource>();
+            if (audioSource != null)
+            {
+                audioSource.Play();
+            }
         }
     }
 
-    //Spawn a target at a random position within a specified x and y range.
-    //Instantiate (make a concrete GameObject, i.e., a clone from the given prefeb target) the target as a child
-    //of the GameObject ParentTargets. In this case transform.localPosition instead of transform.position is important!!
+    private void StartNewRound()
+    {
+        ClearTargets();
+        score = 0;
+        timeRemaining = roundDuration;
+        spawnTimer = 0f;
+        roundActive = true;
+        lastDisplayedSecond = -1;
+        UpdateScoreText();
+    }
+
+    private void EndRound()
+    {
+        timeRemaining = 0f;
+        roundActive = false;
+        ClearTargets();
+        UpdateScoreText();
+    }
+
+    private void ClearTargets()
+    {
+        if (parentOfTargets == null)
+        {
+            return;
+        }
+
+        foreach (Transform child in parentOfTargets.transform)
+        {
+            child.gameObject.SetActive(false);
+            Destroy(child.gameObject);
+        }
+    }
+
+    private void UpdateScoreText()
+    {
+        if (scoreText == null)
+        {
+            return;
+        }
+
+        lastDisplayedSecond = Mathf.CeilToInt(timeRemaining);
+        if (roundActive)
+        {
+            int seconds = lastDisplayedSecond;
+            scoreText.text = string.Format("Punkte: {0}\nZeit: {1:00}:{2:00}", score, seconds / 60, seconds % 60);
+        }
+        else
+        {
+            scoreText.text = string.Format("Runde beendet!\nPunkte: {0}\nR zum Neustart", score);
+        }
+    }
+
     private void Spawn()
     {
         SpawnTarget(target, 0.5f);
@@ -59,7 +152,7 @@ public class GameManager : MonoBehaviour
 
     private void SpawnTarget(GameObject prefab, float chance)
     {
-        if (prefab == null || Random.value >= chance)
+        if (!roundActive || prefab == null || Random.value >= chance)
         {
             return;
         }
@@ -71,17 +164,15 @@ public class GameManager : MonoBehaviour
         newTarget.transform.localPosition = new Vector2(randomX, randomY);
     }
 
-    public void ChangeScore(int amount)
+    public bool ChangeScore(int amount)
     {
-        score += amount;
-        print(score);
-
-        scoreText.text = score.ToString();
-
-        if (score >= 150)
+        if (!roundActive)
         {
-            win = true;
-            winSprite.SetActive(true);
+            return false;
         }
+
+        score += amount;
+        UpdateScoreText();
+        return true;
     }
 }

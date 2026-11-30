@@ -12,8 +12,14 @@ public class Target : MonoBehaviour
 
     private void Start()
     {
-        //create a reference to the GameManager script
-        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        GameObject managerObject = GameObject.Find("GameManager");
+        if (managerObject == null || !managerObject.TryGetComponent(out gameManager))
+        {
+            Debug.LogError("Target needs a GameManager in the scene.", this);
+            enabled = false;
+            return;
+        }
+
         Destroy(gameObject, 2f);
 
         mainCamera = Camera.main;
@@ -85,7 +91,9 @@ public class Target : MonoBehaviour
 
     private void OnMouseDown()
     {
-        gameManager.ChangeScore(scoreChange);
-        Destroy(gameObject);
+        if (gameManager != null && gameManager.ChangeScore(scoreChange))
+        {
+            Destroy(gameObject);
+        }
     }
 }
