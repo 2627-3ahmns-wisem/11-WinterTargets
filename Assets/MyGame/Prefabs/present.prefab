@@ -152,4 +152,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Target
   gameManager: {fileID: 0}
+  movementSpeed: 4
   scoreChange: 20

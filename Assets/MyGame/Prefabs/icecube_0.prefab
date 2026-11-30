@@ -106,6 +106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Target
   gameManager: {fileID: 0}
+  movementSpeed: 3
   scoreChange: 10
 --- !u!61 &2690358626948102169
 BoxCollider2D:
