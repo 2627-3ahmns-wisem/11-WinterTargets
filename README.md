@@ -68,3 +68,22 @@ Das bedeutet, dass jedes Ziel maximal zwei Sekunden sichtbar bleibt. Wird es vor
 
 ## Asset-Quellen und Lizenzhinweise
 Die Asset Quellen sind ChatGPT generierte Bilder und Google Free Pictures. Das Script selbst wurde teilweise mit der integrierten VisualStudioCode KI modifiziert.
+
+## Testdokumentation
+1. Normales Ziel treffen. Der Punktestand erhöht sich um den eingestellten Punktewert. Punktestand wurde korrekt erhöht. Test bestanden.
+2. Verschiedene Zieltypen treffen. Jeder Zieltyp verändert den Punktestand entsprechend seinem eigenen Punktewert. Alle Zieltypen gaben die richtigen Punkte. Test bestanden.
+3. Spawn-Verteilung testen. Normale Ziele erscheinen am häufigsten, seltene Ziele deutlich weniger häufig. Die verschiedenen Zieltypen wurden entsprechend ihrer Gewichtung erzeugt. Test bestanden.
+4. Bewegung der Ziele testen. Die Ziele bewegen sich wie vorgesehen und bleiben innerhalb des sichtbaren Spielbereichs. Die Bewegung funktionierte wie erwartet. Test bestanden.
+5. Countdown testen. Der Countdown läuft herunter und beendet das Spiel nach Ablauf der Zeit. Der Countdown lief korrekt ab. Test bestanden.
+6. Neustart testen. Nach einem Neustart beginnt das Spiel wieder mit dem ursprünglichen Punktestand und Countdown. Das Spiel wurde korrekt zurückgesetzt. Test bestanden.
+## Grenzfall
+Treffer genau beim Ablauf des Countdowns
+Erwartetes Ergebnis: Nach Ablauf der Zeit soll das Spiel beendet sein und es sollen keine weiteren Punkte mehr gezählt werden.
+Tatsächliches Ergebnis: Der Countdown beendete das Spiel. Ein möglicher gleichzeitiger Treffer wurde überprüft.
+## Gefundener Fehler und Fehlerbehebung
+Beim Testen des Particle Systems wurde festgestellt, dass die Partikel nicht wie gewünscht vom Mittelpunkt in alle Richtungen ausgesendet wurden.
+Ursache: Die Shape-Einstellung war nicht für einen radialen Partikeleffekt geeignet.
+Lösung: Die Shape-Einstellung wurde auf Circle umgestellt und der Radius auf 0 gesetzt. Dadurch werden die blauen, spitzen Partikel vom Mittelpunkt in alle Richtungen ausgesendet.
+Ergebnis nach der Fehlerbehebung: Der Partikeleffekt funktionierte wie vorgesehen.
+## Gesamtfazit
+Die Pflichtfunktionen wurden überprüft. Der Fehler beim Particle System wurde behoben. Die übrigen Testfälle zeigten das erwartete Verhalten.
