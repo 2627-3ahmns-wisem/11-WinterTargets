@@ -5,6 +5,7 @@ public class Target : MonoBehaviour
     public GameManager gameManager;
     public int scoreChange = 1;
     [SerializeField] private float movementSpeed = 2f;
+    [SerializeField] private GameObject iceParticlePrefab = null;
 
     private Camera mainCamera;
     private SpriteRenderer spriteRenderer;
@@ -93,7 +94,42 @@ public class Target : MonoBehaviour
     {
         if (gameManager != null && gameManager.ChangeScore(scoreChange))
         {
+            SpawnIceBurst();
             Destroy(gameObject);
         }
+    }
+
+    private void SpawnIceBurst()
+    {
+        if (iceParticlePrefab == null)
+        {
+            Debug.LogWarning("Assign an ice particle prefab to this target.", this);
+            return;
+        }
+
+        GameObject burstObject = Instantiate(
+            iceParticlePrefab,
+            transform.position,
+            iceParticlePrefab.transform.rotation);
+        ParticleSystem particles = burstObject.GetComponentInChildren<ParticleSystem>(true);
+        if (particles == null)
+        {
+            Debug.LogError("The ice particle prefab must contain a ParticleSystem.", burstObject);
+            Destroy(burstObject);
+            return;
+        }
+
+        if (spriteRenderer != null)
+        {
+            foreach (ParticleSystemRenderer particleRenderer in burstObject.GetComponentsInChildren<ParticleSystemRenderer>(true))
+            {
+                particleRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
+                particleRenderer.sortingOrder = spriteRenderer.sortingOrder + 1;
+            }
+        }
+
+        particles.Play(true);
+        ParticleSystem.MainModule main = particles.main;
+        Destroy(burstObject, main.duration + main.startLifetime.constantMax + main.startDelay.constantMax);
     }
 }

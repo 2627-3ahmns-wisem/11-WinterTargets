@@ -541,7 +541,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: c53dc3f8ea31a354697f2b5e6092ea30, type: 3}
     m_FontSize: 36
     m_FontStyle: 1
     m_BestFit: 0
@@ -700,7 +700,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -28, y: 2.8e-14}
-  m_SizeDelta: {x: 1288.43, y: 671.09}
+  m_SizeDelta: {x: 1288.43, y: 571.09}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1336116137
 MonoBehaviour:
@@ -722,7 +722,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a509cdfb2f2922741a2fb553fa9bd221, type: 3}
+  m_Sprite: {fileID: 5036802889908755395, guid: f8e61e66dd32c2a4f9547ce9cb12deda, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -803,7 +803,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: ac1f38d6b28cb4e4f92304f8f70a6c35, type: 3}
+  m_Resource: {fileID: 8300000, guid: 1435efaddc2934b469d09e13684fd8a1, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1

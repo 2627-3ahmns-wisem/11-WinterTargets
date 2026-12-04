@@ -106,8 +106,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Target
   gameManager: {fileID: 0}
-  movementSpeed: 1.5
   scoreChange: -10
+  movementSpeed: 1.5
+  iceParticlePrefab: {fileID: 2236723922400747895, guid: 31c1368a7b9f176479fc03b223a5dcbe, type: 3}
 --- !u!61 &2695041643120062239
 BoxCollider2D:
   m_ObjectHideFlags: 0

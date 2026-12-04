@@ -65,3 +65,6 @@ Mit Destroy(gameObject) wird das angeklickte Ziel sofort zerstört.
 ## Bedeutung von Destroy(gameObject, 2f)
 Der Befehl zerstört das aktuelle GameObject nach einer Verzögerung von zwei Sekunden.
 Das bedeutet, dass jedes Ziel maximal zwei Sekunden sichtbar bleibt. Wird es vorher angeklickt, wird es durch Destroy(gameObject) sofort entfernt.
+
+## Asset-Quellen und Lizenzhinweise
+Die Asset Quellen sind ChatGPT generierte Bilder und Google Free Pictures. Das Script selbst wurde teilweise mit der integrierten VisualStudioCode KI modifiziert.
