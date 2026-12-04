@@ -7,6 +7,7 @@ public class Target : MonoBehaviour
     [SerializeField] private float movementSpeed = 2f;
     [SerializeField] private GameObject iceParticlePrefab = null;
 
+    private bool isDoublePointsPowerUp;
     private Camera mainCamera;
     private SpriteRenderer spriteRenderer;
     private Vector2 movementDirection;
@@ -92,11 +93,32 @@ public class Target : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (gameManager != null && gameManager.ChangeScore(scoreChange))
+        if (gameManager == null)
+        {
+            return;
+        }
+
+        if (isDoublePointsPowerUp)
+        {
+            if (gameManager.ActivateDoublePointsPowerUp())
+            {
+                SpawnIceBurst();
+                Destroy(gameObject);
+            }
+
+            return;
+        }
+
+        if (gameManager.ChangeScore(scoreChange))
         {
             SpawnIceBurst();
             Destroy(gameObject);
         }
+    }
+
+    public void SetDoublePointsPowerUp()
+    {
+        isDoublePointsPowerUp = true;
     }
 
     private void SpawnIceBurst()

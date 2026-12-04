@@ -8,17 +8,22 @@ public class GameManager : MonoBehaviour
     public GameObject PresentTarget;
     public GameObject iceTarget;
     public GameObject snowmanTarget;
+    public GameObject doublePointsPowerUp;
     public GameObject parentOfTargets;
     public Text scoreText;
     public float roundDuration = 60f;
 
     private const float SpawnInterval = 1f;
+    private const float DoublePointsDuration = 10f;
     private int score;
     private float timeRemaining;
+    private float doublePointsTimeRemaining;
     private float spawnTimer;
     private int lastDisplayedSecond = -1;
     private bool roundActive;
     private bool canStartRound;
+    private bool doublePointsActive;
+    private Text doublePointsStatusText;
     private GameObject[] targets;
 
     private void Start()
@@ -45,6 +50,13 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        if (scoreText.transform.parent == null)
+        {
+            Debug.LogError("GameManager score text must be under a Canvas.", this);
+            return;
+        }
+
+        CreateDoublePointsStatusText();
         canStartRound = true;
         StartNewRound();
     }
@@ -88,12 +100,18 @@ public class GameManager : MonoBehaviour
                 audioSource.Play();
             }
         }
+
+        if (roundActive && doublePointsActive)
+        {
+            UpdateDoublePointsPowerUp();
+        }
     }
 
     private void StartNewRound()
     {
         ClearTargets();
         score = 0;
+        ResetDoublePointsPowerUp();
         timeRemaining = roundDuration;
         spawnTimer = 0f;
         roundActive = true;
@@ -105,8 +123,61 @@ public class GameManager : MonoBehaviour
     {
         timeRemaining = 0f;
         roundActive = false;
+        ResetDoublePointsPowerUp();
         ClearTargets();
         UpdateScoreText();
+    }
+
+    private void CreateDoublePointsStatusText()
+    {
+        GameObject textObject = new GameObject(
+            "DoublePointsStatusText",
+            typeof(RectTransform),
+            typeof(CanvasRenderer),
+            typeof(Text));
+        textObject.transform.SetParent(scoreText.transform.parent, false);
+        textObject.transform.SetAsLastSibling();
+
+        RectTransform textRect = textObject.GetComponent<RectTransform>();
+        textRect.anchorMin = Vector2.one;
+        textRect.anchorMax = Vector2.one;
+        textRect.pivot = Vector2.one;
+        textRect.anchoredPosition = new Vector2(-24f, -24f);
+        textRect.sizeDelta = new Vector2(320f, 90f);
+
+        doublePointsStatusText = textObject.GetComponent<Text>();
+        doublePointsStatusText.font = scoreText.font;
+        doublePointsStatusText.fontSize = 30;
+        doublePointsStatusText.fontStyle = FontStyle.Bold;
+        doublePointsStatusText.alignment = TextAnchor.UpperRight;
+        doublePointsStatusText.color = new Color(1f, 0.9f, 0.2f, 1f);
+        doublePointsStatusText.raycastTarget = false;
+        doublePointsStatusText.enabled = false;
+    }
+
+    private void UpdateDoublePointsPowerUp()
+    {
+        doublePointsTimeRemaining -= Time.deltaTime;
+        if (doublePointsTimeRemaining <= 0f)
+        {
+            ResetDoublePointsPowerUp();
+            return;
+        }
+
+        doublePointsStatusText.text = string.Format(
+            "DOUBLE POINTS\n{0} sec",
+            Mathf.CeilToInt(doublePointsTimeRemaining));
+        doublePointsStatusText.enabled = Mathf.FloorToInt(Time.time * 2f) % 2 == 0;
+    }
+
+    private void ResetDoublePointsPowerUp()
+    {
+        doublePointsActive = false;
+        doublePointsTimeRemaining = 0f;
+        if (doublePointsStatusText != null)
+        {
+            doublePointsStatusText.enabled = false;
+        }
     }
 
     private void ClearTargets()
@@ -148,9 +219,10 @@ public class GameManager : MonoBehaviour
         SpawnTarget(iceTarget, 0.2f);
         SpawnTarget(snowmanTarget, 0.2f);
         SpawnTarget(PresentTarget, 0.1f);
+        SpawnTarget(doublePointsPowerUp, 0.1f, true);
     }
 
-    private void SpawnTarget(GameObject prefab, float chance)
+    private void SpawnTarget(GameObject prefab, float chance, bool isDoublePointsPowerUp = false)
     {
         if (!roundActive || prefab == null || Random.value >= chance)
         {
@@ -161,7 +233,35 @@ public class GameManager : MonoBehaviour
         float randomY = Random.Range(-202f, 202f);
 
         GameObject newTarget = Instantiate(prefab, parentOfTargets.transform);
+        if (isDoublePointsPowerUp)
+        {
+            if (!newTarget.TryGetComponent(out Target targetComponent))
+            {
+                Debug.LogError("The double-points power-up prefab must contain a Target component.", newTarget);
+                Destroy(newTarget);
+                return;
+            }
+
+            targetComponent.SetDoublePointsPowerUp();
+        }
+
         newTarget.transform.localPosition = new Vector2(randomX, randomY);
+    }
+
+    public bool ActivateDoublePointsPowerUp()
+    {
+        if (!roundActive)
+        {
+            return false;
+        }
+
+        doublePointsActive = true;
+        doublePointsTimeRemaining = DoublePointsDuration;
+        doublePointsStatusText.text = string.Format(
+            "DOUBLE POINTS\n{0} sec",
+            Mathf.CeilToInt(doublePointsTimeRemaining));
+        doublePointsStatusText.enabled = true;
+        return true;
     }
 
     public bool ChangeScore(int amount)
@@ -171,7 +271,7 @@ public class GameManager : MonoBehaviour
             return false;
         }
 
-        score += amount;
+        score += doublePointsActive ? amount * 2 : amount;
         UpdateScoreText();
         return true;
     }

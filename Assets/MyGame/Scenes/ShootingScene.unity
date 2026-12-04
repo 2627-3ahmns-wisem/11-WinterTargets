@@ -774,6 +774,7 @@ MonoBehaviour:
   PresentTarget: {fileID: 1753140806985550669, guid: 0b0c45d564333a640a06622f4f588bc0, type: 3}
   iceTarget: {fileID: 2972568082060255242, guid: 8dd77f12938f4c4429d715cf66498799, type: 3}
   snowmanTarget: {fileID: 957393096878571698, guid: ed44f9b6ffb827d40838209b73b3c29e, type: 3}
+  doublePointsPowerUp: {fileID: 630759593629520116, guid: 4212e417e4909ce49a17e3e2ea788a02, type: 3}
   parentOfTargets: {fileID: 958871934}
   scoreText: {fileID: 821733796}
   roundDuration: 60
